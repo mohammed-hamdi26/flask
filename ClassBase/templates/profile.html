@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}
+{{title}}
+{% endblock %}
+{% block css_files %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/profile.css' )}}" />
+{% endblock %}
+{% block content %}
+<h1>hello , {{user.name}}</h1>
+<p>Email:{{user.email}}</p>
+<h3>Skills</h3>
+<ul>
+    {% for skill in user.skills %}
+    <li>{{ skill }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %} {% block title %} {{title}} {% endblock %} {% block
+content %}
+
+<form action="/update-post/{{post.id}}" class="container" method="post">
+    <div class="mb-3">
+        <label for="exampleInputEmail1" class="form-label">Title</label>
+        <input type="text" class="form-control" name="title" id="exampleInputEmail1" value="{{post.title}}"
+            aria-describedby="emailHelp">
+
+        <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label">Content</label>
+            <input type="text" class="form-control" name="content" id="exampleInputPassword1" value="{{post.content}}">
+        </div>
+        <div class="mb-3 form-check">
+            <label class="form-check-label" for="exampleCheck1">Author</label>
+            <input type="text" name="author" class="form-control" id="exampleCheck1" value="{{post.author}}">
+        </div>
+        <button type="submit" class="btn btn-primary">Update Post</button>
+</form>
+
+
+{% endblock %}

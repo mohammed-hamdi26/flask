@@ -1,0 +1,84 @@
+{% extends "base.html" %} {% block title %} {{ post.title }} {% endblock %} {%
+block content %}
+<div class="container py-5">
+  <div class="card shadow-lg border-0 rounded-4">
+    <!-- Image -->
+
+    <div class="card-body p-4">
+      <!-- Title -->
+      <h1 class="card-title fw-bold mb-3">{{ post.title }}</h1>
+
+      <!-- Author + Date -->
+      <div class="d-flex align-items-center text-muted mb-4">
+        <span class="me-3"> 👤 {{ post.author }} </span>
+      </div>
+
+      <!-- Content -->
+      <p class="card-text fs-5 lh-lg">{{ post.content }}</p>
+
+      <!-- Buttons -->
+      <div class="mt-4 d-flex gap-2">
+        <a href="/" class="btn btn-secondary"> Back </a>
+
+        <a href="/update-post/{{ post.id }}" class="btn btn-warning"> Edit </a>
+
+        <form action="/delete-post/{{ post.id }}" method="POST">
+          <button class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comments -->
+  <div class="card mt-5 shadow-sm border-0 rounded-4">
+    <div class="card-body">
+      <h3 class="mb-4">Comments</h3>
+
+      {% for comment in comments %}
+      <div class="mb-3">
+        <h5>{{ comment.author }}</h5>
+        <p>{{ comment.content }}</p>
+      </div>
+      {% else %}
+      <p>No comments yet. Be the first to comment!</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card mt-5 shadow-sm border-0 rounded-4">
+    <div class="card-body p-4">
+      <h3 class="mb-4">Add Comment</h3>
+
+      <form action="/add-comment/{{ post.id }}" method="POST">
+        <!-- Author -->
+        <div class="mb-3">
+          <label class="form-label">Your Name</label>
+
+          <input
+            type="text"
+            name="author"
+            class="form-control"
+            placeholder="Enter your name"
+            required
+          />
+        </div>
+
+        <!-- Comment -->
+        <div class="mb-3">
+          <label class="form-label">Comment</label>
+
+          <textarea
+            name="content"
+            class="form-control"
+            rows="4"
+            placeholder="Write your comment..."
+            required
+          ></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary">Add Comment</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

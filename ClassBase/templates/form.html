@@ -1,0 +1,16 @@
+{% extends "index.html" %} {% block title %} Create User {% endblock %} {% block
+content %}
+
+<h1>{{ form_title }} User</h1>
+
+<form method="POST" action="/{{ form_action }}">
+  {%for field in form %}
+  <div class="mb-3">
+    {{ field.label(class="form-label") }} {{ field(class="form-control") }}
+  </div>
+  {% endfor %}
+
+  <button type="submit">{{ form_title }} User</button>
+</form>
+
+{% endblock %}
